@@ -1,0 +1,6 @@
+{
+  "name": "Pagdandi — Travel Like a Local",
+  "description": "A community-driven travel platform connecting travellers with local hosts across Uttarakhand, Himachal Pradesh, Meghalaya, and beyond for authentic cultural, culinary, and mountain experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

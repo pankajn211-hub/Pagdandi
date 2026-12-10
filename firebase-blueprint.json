@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account and PII document owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "accountType": { "type": "string", "enum": ["traveller", "host"] },
+        "hostUpgradeRequested": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "bio": { "type": "string", "maxLength": 800 },
+        "homeLocation": { "type": "string", "maxLength": 120 },
+        "travelInterests": { "type": "array" },
+        "favouriteDestinations": { "type": "array" },
+        "travelStyle": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "accountType", "hostUpgradeRequested", "suspended", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible non-PII user profile summary.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "accountType": { "type": "string", "enum": ["traveller", "host"] },
+        "homeLocation": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 800 },
+        "travelInterests": { "type": "array" },
+        "favouriteDestinations": { "type": "array" },
+        "travelStyle": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "accountType", "createdAt", "updatedAt"]
+    },
+    "HostProfile": {
+      "title": "HostProfile",
+      "description": "Public local host directory profile linked to a host account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hometown": { "type": "string", "maxLength": 120 },
+        "shortIntro": { "type": "string", "minLength": 10, "maxLength": 260 },
+        "about": { "type": "string", "minLength": 20, "maxLength": 2000 },
+        "languages": { "type": "array" },
+        "yearsExperience": { "type": "number" },
+        "expertise": { "type": "array" },
+        "interests": { "type": "array" },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified"] },
+        "isDemo": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "experienceCount": { "type": "number" },
+        "startingPrice": { "type": "number" },
+        "availability": { "type": "string", "maxLength": 120 },
+        "availableDays": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "fullName", "location", "state", "shortIntro", "about", "languages", "yearsExperience", "expertise", "verificationStatus", "isDemo", "rating", "reviewCount", "experienceCount", "startingPrice", "availability", "createdAt", "updatedAt"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Local travel experience listed by a host.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hostPhoto": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 2500 },
+        "destination": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "meetingLocation": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Hidden Places", "Food and Cuisine", "Trekking and Hiking", "Adventure", "Culture and Heritage", "Village Exploration", "Photography", "Camping", "Local Transport and Guidance", "Custom Experiences"] },
+        "photos": { "type": "array" },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pricePerPerson": { "type": "number" },
+        "groupSize": { "type": "number" },
+        "availableDates": { "type": "array" },
+        "difficultyLevel": { "type": "string", "enum": ["All Levels", "Easy", "Moderate", "Challenging"] },
+        "included": { "type": "array" },
+        "notIncluded": { "type": "array" },
+        "safetyInfo": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["draft", "published", "unpublished"] },
+        "isDemo": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hostId", "hostUid", "hostName", "title", "description", "destination", "state", "meetingLocation", "category", "photos", "duration", "pricePerPerson", "groupSize", "difficultyLevel", "status", "isDemo", "rating", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Request-based experience booking between a traveller and a local host.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "experienceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "experienceTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "destination": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hostPhoto": { "type": "string", "maxLength": 500 },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "travellerPhoto": { "type": "string", "maxLength": 500 },
+        "preferredDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "suggestedDate": { "type": "string", "maxLength": 40 },
+        "travellersCount": { "type": "number" },
+        "totalEstimate": { "type": "number" },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "hostNote": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "experienceId", "experienceTitle", "destination", "hostUid", "hostName", "travellerUid", "travellerName", "preferredDate", "travellersCount", "totalEstimate", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between a traveller and a host.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "travellerPhoto": { "type": "string", "maxLength": 500 },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hostPhoto": { "type": "string", "maxLength": 500 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "experienceTitle": { "type": "string", "maxLength": 140 },
+        "lastMessage": { "type": "string", "maxLength": 400 },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "unreadBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "travellerUid", "travellerName", "hostUid", "hostName", "lastMessage", "lastSenderUid", "unreadBy", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual chat message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "senderPhoto": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderUid", "senderName", "text", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified review keyed by bookingId after experience completion.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "experienceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "experienceTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "travellerPhoto": { "type": "string", "maxLength": 500 },
+        "overallRating": { "type": "number" },
+        "experienceQuality": { "type": "number" },
+        "hostBehaviour": { "type": "number" },
+        "valueForMoney": { "type": "number" },
+        "feedback": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookingId", "experienceId", "experienceTitle", "hostUid", "hostName", "travellerUid", "travellerName", "overallRating", "experienceQuality", "hostBehaviour", "valueForMoney", "feedback", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Saved host, experience, or destination for a traveller.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["host", "experience", "destination"] },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 180 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "itemType", "itemId", "title", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted safety or content moderation report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["host", "experience", "review", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "details": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "reporterName", "targetType", "targetId", "targetTitle", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification addressed to a specific recipient user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["booking_request", "booking_update", "message", "verification", "review"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "linkTab": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "actorUid", "actorName", "type", "title", "body", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account records containing PII, accessible only to owner and admins."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII user profiles."
+    },
+    "/hosts/{hostId}": {
+      "schema": { "$ref": "#/entities/HostProfile" },
+      "description": "Local host profiles for discovery and experience hosting."
+    },
+    "/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/Experience" },
+      "description": "Local experience listings created by hosts."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Booking requests and status lifecycle between travellers and hosts."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversations between a traveller and a host."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time messages within a conversation."
+    },
+    "/reviews/{bookingId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified reviews tied 1:1 to completed booking IDs."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Saved hosts, experiences, and destinations per user."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation reports submitted by signed-in users and managed by admins."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications for bookings, messages, reviews, and verifications."
+    }
+  }
+}
